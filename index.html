@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aishu</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  background: rgba(255,255,255,0.95);
+  padding: 24px;
+  border-radius: 22px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+}
+
+h1 {
+  color: #6a00f4;
+}
+
+p {
+  font-size: 17px;
+  color: #333;
+  line-height: 1.7;
+  white-space: normal;
+  text-align: center;
+  word-break: break-word;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.secret {
+  text-align: left;
+  white-space: pre-line;
+}
+
+button {
+  margin-top: 14px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 16px;
+  background: #6a00f4;
+  color: white;
+  cursor: pointer;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 22px;
+  animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+  <div class="box">
+    <h1 id="dayTitle"></h1>
+    <p id="message">Tap gently to reveal today’s surprise</p>
+    <button onclick="reveal()">Tap gently</button>
+  </div>
+</div>
+
+<script>
+/* -------- DAYS DATA (EMOJI SAFE) -------- */
+const days = {
+  7:{ title:"&#x1F339; Rose Day", text:"Aishu &#x1F49C;, if feelings could bloom, you would be my forever garden. Every part of you feels like a rose my heart chose quietly.", image:"day7.jpg"},
+  8:{ title:"&#x1F48D; Propose Day", text:"I don’t need dramatic words. My heart chose you long ago — in late-night talks, long calls, and quiet understanding.", image:"day8.jpg"},
+  9:{ title:"&#x1F36B; Chocolate Day", text:"You sweeten my life in ways nothing else can. Even hard days soften when I think of you.", image:"day9.jpg"},
+  10:{ title:"&#x1F9F8; Teddy Day", text:"If comfort had a shape, it would feel like you — safe, warm, and steady.", image:"day10.jpg"},
+  11:{ title:"&#x1F91D; Promise Day", text:"I promise effort, honesty, patience, and staying — not only on good days, but always.", image:"day11.jpg"},
+  12:{ title:"&#x1F917; Hug Day", text:"Even when I can’t hold you, I hope you feel how tightly my heart hugs yours.", image:"day12.jpg"},
+  13:{ title:"&#x1F48B; Kiss Day", text:"Some kisses live forever — in eyes that understand, laughter we share, and quiet closeness.", image:"day13.jpg"},
+  14:{ title:"&#x1F496; Valentine’s Day", text:"__SECRET__", image:"day14.jpg"}
+};
+
+const today = new Date().getDate();
+let valentineStep = 0;
+
+/* set background */
+if (days[today]) {
+  document.body.style.backgroundImage =
+    "url('" + days[today].image + "')";
+}
+
+/* main reveal */
+function reveal() {
+  document.getElementById("music").play().catch(()=>{});
+  const msg = document.getElementById("message");
+  msg.style.opacity = 0;
+
+  setTimeout(() => {
+
+    if (!days[today]) {
+      msg.innerHTML =
+        "This surprise begins on Feb 7 &#x1F49C;<br>Please come back tomorrow.";
+      msg.style.opacity = 1;
+      return;
+    }
+
+    document.getElementById("dayTitle").innerHTML = days[today].title;
+
+    /* ---- FEB 14 SPECIAL FLOW ---- */
+    if (today === 14) {
+      if (valentineStep === 0) {
+        msg.innerHTML =
+          "Are you ready, Aishu? &#x1F49C;<br><br>Tap again &#x2764;";
+        valentineStep = 1;
+      }
+      else if (valentineStep === 1) {
+msg.className = "secret";
+msg.innerHTML = `
+Aishu &#x1F49C;
+Somewhere between our late-night talks,
+moments you stood by me when life felt heavy,
+my heart decided something quietly.
+
+You became home to me.
+
+I don’t love you loudly or in a rush.
+I love you in choosing you every day,
+in respecting your heart,
+in growing with you,
+and in staying when things aren’t perfect.
+
+Thank you for seeing me,
+supporting me,
+believing in me,
+and choosing me &#x1F49C; again and again.
+
+I don’t know exactly what the future looks like…
+but I know this: if forever ever feels right,
+I want it to be with you.
+
+Love you wifey &#x1F48B;
+
+— Yours, always &#x1F90D;`;
+
+        valentineStep = 2;
+      }
+      msg.style.opacity = 1;
+      return;
+    }
+
+    /* ---- NORMAL DAYS ---- */
+    msg.innerHTML = days[today].text;
+    msg.style.opacity = 1;
+
+  }, 300);
+}
+
+/* falling hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "&#x1F49C;";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
